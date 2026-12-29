@@ -399,7 +399,7 @@ if (typeof document !== 'undefined') (() => {
     document.querySelectorAll('[data-the-nut]').forEach(b => b.setAttribute('aria-selected', b.dataset.theNut === t));
   }
   document.querySelectorAll('[data-the-nut]').forEach(b => b.addEventListener('click', () => datThe(b.dataset.theNut)));
-  datThe(['ma', 'dc', 'dich'].includes(nho.doc('mbd-the', 'ma')) ? nho.doc('mbd-the', 'ma') : 'ma');
+  datThe(['ma', 'dc', 'dich', 'vd'].includes(nho.doc('mbd-the', 'ma')) ? nho.doc('mbd-the', 'ma') : 'ma');
   document.querySelectorAll('[data-ngu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ngu === ngu));
 
   const tt = $('#trang-thai');
