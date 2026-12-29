@@ -399,14 +399,14 @@ if (typeof document !== 'undefined') (() => {
     document.querySelectorAll('[data-the-nut]').forEach(b => b.setAttribute('aria-selected', b.dataset.theNut === t));
   }
   document.querySelectorAll('[data-the-nut]').forEach(b => b.addEventListener('click', () => datThe(b.dataset.theNut)));
-  datThe(['ma', 'dc', 'dich', 'vd'].includes(nho.doc('mbd-the', 'ma')) ? nho.doc('mbd-the', 'ma') : 'ma');
+  datThe(['vd', 'ma', 'dc', 'dich'].includes(nho.doc('mbd-the', 'vd')) ? nho.doc('mbd-the', 'vd') : 'vd');
   document.querySelectorAll('[data-ngu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ngu === ngu));
 
   const tt = $('#trang-thai');
   fetch('du-lieu.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     napDuLieu(d);
     const [y, m, dd] = d.ngay.split('-');
-    tt.textContent = `Dữ liệu Bưu điện Nhật, cập nhật ${dd}/${m}/${y}`;
+    tt.textContent = `Dữ liệu mã bưu điện Nhật, cập nhật ${dd}/${m}/${y}`;
     tt.classList.remove('dang-tai');
     veHet();
     (window.requestIdleCallback || setTimeout)(chuanBiTim);

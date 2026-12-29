@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tra mã bưu điện, vận đơn Nhật</title>
-<meta name="description" content="Đổi mã bưu điện Nhật sang địa chỉ và ngược lại, dịch địa chỉ Nhật sang tiếng Việt hoặc tiếng Anh, tra số vận đơn Bưu điện Nhật, Sagawa, Yamato.">
+<title>Happy Fruit tools</title>
+<meta name="description" content="Công cụ của Happy Fruit: tra số vận đơn Bưu điện Nhật, Sagawa, Yamato; đổi mã bưu điện Nhật sang địa chỉ và ngược lại; dịch địa chỉ Nhật sang tiếng Việt hoặc tiếng Anh.">
 <meta name="theme-color" content="#f4f6f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14170f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mã bưu điện">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f7a3a'/%3E%3Cpath d='M16 18h32M16 29h32M32 29v20' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="HF tools">
+<link rel="icon" type="image/png" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <link rel="preload" href="du-lieu.json" as="fetch" crossorigin>
 <style>
 :root{
@@ -30,8 +31,7 @@ body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 -apple-system
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .khung{max-width:1120px;margin:0 auto;padding:16px 16px 48px}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.dau{width:36px;height:36px;border-radius:10px;background:var(--xanh);color:#fff;display:grid;place-items:center;font:700 20px var(--nhat);flex:none}
-@media (prefers-color-scheme: dark){.dau{color:#10210f}}
+.dau{height:44px;width:auto;flex:none;display:block}
 h1{font-size:19px;line-height:1.25;margin:0;font-weight:650;letter-spacing:-.01em}
 #trang-thai{font-size:12.5px;color:var(--phu);margin:1px 0 0}
 #trang-thai.dang-tai::after{content:"";display:inline-block;width:10px;height:10px;margin-left:6px;border:2px solid var(--vien-dam);border-top-color:var(--xanh);border-radius:50%;animation:quay .7s linear infinite;vertical-align:-1px}
@@ -134,12 +134,12 @@ footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-the="ma">
+<body data-the="vd">
 <div class="khung">
   <header>
-    <div class="dau" aria-hidden="true">〒</div>
+    <img class="dau" src="logo.png?v=1" width="193" height="246" alt="Happy Fruit">
     <div>
-      <h1>Tra mã bưu điện, vận đơn Nhật</h1>
+      <h1>Happy Fruit tools</h1>
       <p id="trang-thai" class="dang-tai" role="status">Đang tải dữ liệu</p>
     </div>
     <div class="doi" role="group" aria-label="Ngôn ngữ phần dịch">
@@ -149,13 +149,22 @@ footer a{color:inherit}
   </header>
 
   <nav class="the-nut" role="tablist" aria-label="Chọn việc cần làm">
-    <button type="button" role="tab" data-the-nut="ma" aria-selected="true">Mã → địa chỉ</button>
+    <button type="button" role="tab" data-the-nut="vd" aria-selected="true">Vận đơn</button>
+    <button type="button" role="tab" data-the-nut="ma" aria-selected="false">Mã → địa chỉ</button>
     <button type="button" role="tab" data-the-nut="dc" aria-selected="false">Địa chỉ → mã</button>
     <button type="button" role="tab" data-the-nut="dich" aria-selected="false">Dịch</button>
-    <button type="button" role="tab" data-the-nut="vd" aria-selected="false">Vận đơn</button>
   </nav>
 
   <main>
+    <section class="o" id="p-vd">
+      <h2>Tra số vận đơn: Bưu điện Nhật, Sagawa, Yamato</h2>
+      <div class="nhap">
+        <input id="o-vd" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="1937-9110-3726" aria-label="Số vận đơn">
+        <button type="button" class="xoa" id="xoa-vd" aria-label="Xoá ô vận đơn" hidden>×</button>
+      </div>
+      <div class="kq" id="kq-vd" aria-live="polite"></div>
+    </section>
+
     <section class="o" id="p-ma">
       <h2>Mã bưu điện → địa chỉ</h2>
       <div class="nhap">
@@ -183,21 +192,13 @@ footer a{color:inherit}
       <div class="kq" id="kq-dich" aria-live="polite"></div>
     </section>
 
-    <section class="o" id="p-vd">
-      <h2>Tra số vận đơn: Bưu điện Nhật, Sagawa, Yamato</h2>
-      <div class="nhap">
-        <input id="o-vd" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="1937-9110-3726" aria-label="Số vận đơn">
-        <button type="button" class="xoa" id="xoa-vd" aria-label="Xoá ô vận đơn" hidden>×</button>
-      </div>
-      <div class="kq" id="kq-vd" aria-live="polite"></div>
-    </section>
   </main>
 
   <footer>
     Tên tỉnh, thành phố, khu phố và mã lấy từ bộ dữ liệu mã bưu điện của Bưu điện Nhật (日本郵便). Mã bưu điện chỉ xác định tới khu phố; số nhà, tên toà nhà, số phòng vẫn cần soát bằng mắt. Chữ Latin được phiên âm từ cách đọc kana chính thức. Phần vận đơn lấy thẳng từ trang tra cứu công khai của Bưu điện Nhật, Sagawa và Yamato, chỉ gửi đi số vận đơn.
   </footer>
 </div>
-<script src="app.js?v=20261229"></script>
-<script src="van-don.js?v=20261229"></script>
+<script src="app.js?v=20261229b"></script>
+<script src="van-don.js?v=20261229b"></script>
 </body>
 </html>
