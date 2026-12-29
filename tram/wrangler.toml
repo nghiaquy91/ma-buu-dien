@@ -1,0 +1,6 @@
+# Trạm trung chuyển tra vận đơn, chạy trên Cloudflare Workers (gói miễn phí).
+# Đưa lên: cd tram && npx wrangler deploy
+name = "tra-van-don"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
